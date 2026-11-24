@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap');
+
+@import "tailwindcss";
+
+* {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+body {
+    @apply bg-white container mx-auto px-3 antialiased font-normal leading-normal;
+}
+
+header {
+    @apply mb-3 py-2;
+}
+.display-4 {
+    @apply text-5xl font-light;
+}
