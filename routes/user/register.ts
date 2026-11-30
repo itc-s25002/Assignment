@@ -6,15 +6,10 @@ import argon2 from 'argon2'
 
 const router = Router()
 
-router.get('/', async (req: Request, res: Response) => {
-  res.json({
-    msg: "OK"
-  })
-})
-
 router.post('/',
   body('email').trim().isEmail().withMessage('Emailはメールアドレス形式'),
   body('password').trim().isLength({min: 8}).withMessage('Passwordは8文字'),
+  body('name').trim().isLength({max: 15}).withMessage('nameは１５文字まで'),
   async (req: Request, res: Response) => {
     const errors = validationResult(req)
 
@@ -26,8 +21,8 @@ router.post('/',
         }))
       })
     }
-    const { email, password } =
-      matchedData<{ email: string; password: string }>(req)
+    const { email, password,name } =
+      matchedData<{ email: string; password: string; name: string }>(req)
 
     try {
       const existingUser = await prisma.user.findUnique({
@@ -47,6 +42,7 @@ router.post('/',
         data: {
           email,
           password: hashedPassword,
+          name,
         },
       })
 

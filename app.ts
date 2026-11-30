@@ -9,6 +9,8 @@ import createError, {HttpError} from 'http-errors'
 
 import registerRouter from './routes/user/register.ts'
 import loginRouter from './routes/user/login.ts'
+import changeRouter from './routes/user/change.ts'
+import topicRouter from './routes/topic.ts'
 
 const app = express()
 
@@ -35,6 +37,8 @@ app.use(session({
 // register routes
 app.use('/register',registerRouter)
 app.use('/login',loginRouter)
+app.use('/change',changeRouter)
+app.use('/topic',topicRouter)
 
 // catch 404 and forward to error handler
 app.use(async (_req: Request, _res: Response, next: NextFunction) => {

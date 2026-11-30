@@ -19,6 +19,7 @@ router.post('/',
           }))
         })
       }
+
       const {email, password} = matchedData<{ email: string; password: string }>(req)
       const user = await prisma.user.findUnique({where: {email}})
       if (user === null) {
